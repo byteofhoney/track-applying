@@ -1,5 +1,11 @@
 # TrackApplying
 
+**Course:** Mobile Application Development, Assignment 1
+**Group name:** A
+**Member:** Abeera Sheikh (B24SE046)
+
+## Description
+
 TrackApplying is an Android app that helps university students keep track of
 internship and job applications. It stores each application with its status
 and deadline, sends a reminder a chosen number of days before the deadline,
@@ -11,10 +17,10 @@ stored on the device, so it works offline.
 **Must**
 - Add, view, edit and delete applications (company, role, dates, status, notes)
 - Deadline reminder notification, with the number of days set by the user
-- CV version log: add, edit and delete entries and link one to an application
+- CV version log: add, edit and delete entries, and link one to an application
 
 **Should**
-- Search by company or role and filter by status
+- Search by company or role, and filter by status
 - Default reminder time in Settings
 - Light and dark theme toggle
 - Stats screen with a count per status
@@ -33,11 +39,11 @@ stored on the device, so it works offline.
 
 ## Project Status
 
-planning and setup
+Assignment 1 (planning and setup): the default Hello World app runs on the
+emulator. Features above are planned and are not built yet.
 
 ## Setup Instructions
 
 1. Clone the repo: `git clone https://github.com/byteofhoney/track-applying.git`
 2. Open the folder in Android Studio.
-3. Wait for Gradle sync to finish.
-4. Select an emulator or connected phone and click Run.
+3. Select an emulator or connected phone and click Run.
