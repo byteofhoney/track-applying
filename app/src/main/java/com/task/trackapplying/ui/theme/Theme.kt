@@ -1,58 +1,59 @@
 package com.task.trackapplying.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+private val LightColors = lightColorScheme(
+    primary = Navy,
+    onPrimary = White,
+    primaryContainer = BlushPink,      // selected chips, highlights
+    onPrimaryContainer = Navy,
+    secondary = BlushPink,
+    onSecondary = Navy,
+    background = ScreenBackground,
+    onBackground = Navy,
+    surface = White,                   // cards
+    onSurface = Navy,
+    surfaceVariant = GreyLight,        // chips, secondary buttons
+    onSurfaceVariant = TextMuted,
+    error = StatusRed,
+    onError = White
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
-    onPrimary = Color.White,
-    onSecondary = Color.White,
-    onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+private val DarkColors = darkColorScheme(
+    primary = BlushPink,
+    onPrimary = Navy,
+    primaryContainer = BlushPink,
+    onPrimaryContainer = Navy,
+    secondary = BlushPink,
+    onSecondary = Navy,
+    background = DarkBackground,
+    onBackground = DarkText,
+    surface = DarkSurface,
+    onSurface = DarkText,
+    surfaceVariant = DarkSurfaceVariant,
+    onSurfaceVariant = DarkTextMuted,
+    error = Color(0xFFEF9A9A),
+    onError = Navy
 )
 
+/**
+ * Wraps the whole app. Every screen reads its colours and fonts from here,
+ * so switching [darkTheme] restyles everything at once.
+ * Later Settings screen will control [darkTheme]; for now it follows the phone.
+ */
 @Composable
 fun TrackApplyingTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = Typography,
+        colorScheme = if (darkTheme) DarkColors else LightColors,
+        typography = AppTypography,
         content = content
     )
 }
