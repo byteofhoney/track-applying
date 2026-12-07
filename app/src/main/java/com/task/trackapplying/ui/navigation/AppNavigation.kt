@@ -20,6 +20,7 @@ import androidx.navigation.navArgument
 import com.task.trackapplying.ui.components.BackTopBar
 import com.task.trackapplying.ui.components.MenuTopBar
 import kotlinx.coroutines.launch
+import com.task.trackapplying.ui.home.HomeScreen
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
@@ -72,20 +73,13 @@ private fun navigateToTopLevel(navController: NavHostController, route: String) 
 private fun AppNavHost(navController: NavHostController, openDrawer: () -> Unit) {
     NavHost(navController = navController, startDestination = Routes.HOME) {
 
-        composable(Routes.HOME) {
-            PlaceholderScreen(
-                title = "Home (application list)",
-                topBar = {
-                    MenuTopBar(title = "TrackApplying", onMenuClick = openDrawer, actions = {
-                        IconButton(onClick = { navController.navigate(Routes.SEARCH) }) {
-                            Icon(Icons.Outlined.Search, contentDescription = "Search")
-                        }
-                    })
-                },
-                navigationButtons = listOf(
-                    "Add application (+ button)" to { navController.navigate(Routes.edit()) },
-                    "Open an application card" to { navController.navigate(Routes.detail(1)) }
-                )
+        composable(Routes.HOME)
+        {
+            HomeScreen(
+                onMenuClick = openDrawer,
+                onSearchClick = { navController.navigate(Routes.SEARCH) },
+                onAddClick = { navController.navigate(Routes.edit()) },
+                onApplicationClick = { id -> navController.navigate(Routes.detail(id)) }
             )
         }
 
