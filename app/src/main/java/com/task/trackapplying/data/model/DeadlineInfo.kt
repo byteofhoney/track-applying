@@ -24,3 +24,11 @@ fun deadlineLabel(daysLeft: Long): String = when {
     daysLeft == 1L -> "Due tomorrow"
     else -> "Due in $daysLeft days"
 }
+
+/** Text for the "Time left" row on the detail screen, for example "2 days left". */
+fun timeLeftLabel(daysLeft: Long): String = when {
+    daysLeft < 0 -> "Overdue by ${-daysLeft} ${if (daysLeft == -1L) "day" else "days"}"
+    daysLeft == 0L -> "Due today"
+    daysLeft == 1L -> "1 day left"
+    else -> "$daysLeft days left"
+}
