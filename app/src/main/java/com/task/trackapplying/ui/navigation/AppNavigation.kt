@@ -21,6 +21,7 @@ import com.task.trackapplying.ui.components.BackTopBar
 import com.task.trackapplying.ui.components.MenuTopBar
 import kotlinx.coroutines.launch
 import com.task.trackapplying.ui.home.HomeScreen
+import com.task.trackapplying.ui.edit.EditApplicationScreen
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
@@ -119,19 +120,14 @@ private fun AppNavHost(navController: NavHostController, openDrawer: () -> Unit)
                 }
             )
         ) { entry ->
-            val id = entry.arguments?.getLong(Routes.ARG_APPLICATION_ID) ?: Routes.NO_ID
-            val isNew = id == Routes.NO_ID
-            PlaceholderScreen(
-                title = if (isNew) "Add application" else "Edit application (id $id)",
-                topBar = {
-                    BackTopBar(
-                        title = if (isNew) "Add application" else "Edit application",
-                        onBackClick = { navController.popBackStack() }
-                    )
-                },
-                navigationButtons = listOf(
-                    "Save" to { navController.popBackStack(Routes.HOME, inclusive = false) }
-                )
+            val applicationId = entry.arguments?.getLong(Routes.ARG_APPLICATION_ID) ?: Routes.NO_ID
+
+            EditApplicationScreen(
+                onBackClick = { navController.popBackStack() },
+                // Save goes back to Home, as in the flow diagram.
+                onSaved = {
+                    navController.popBackStack(Routes.HOME, inclusive = false)
+                }
             )
         }
 
