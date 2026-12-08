@@ -34,3 +34,12 @@ val StatusAmberTint = Color(0xFFFBEBD3)
 val StatusGreen = Color(0xFF2E7D32)      // bars and dots
 val StatusGreenText = Color(0xFF1B5E20)  // badge text
 val StatusGreenTint = Color(0xFFE3F1E4)
+
+
+// Lighter status text colours
+val StatusRedOnDark = Color(0xFFEF9A9A)
+val StatusAmberOnDark = Color(0xFFFFCC80)
+val StatusGreenOnDark = Color(0xFFA5D6A7)
+
+// Grey text for the "Saved" status chip
+val StatusGreyText = Color(0xFF4B5563)
