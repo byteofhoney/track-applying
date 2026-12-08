@@ -6,11 +6,14 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.task.trackapplying.TrackApplyingApp
 import com.task.trackapplying.ui.home.HomeViewModel
+import androidx.lifecycle.createSavedStateHandle
+import com.task.trackapplying.ui.edit.EditApplicationViewModel
 
 /** Builds every ViewModel in the app, giving each one the shared repository. */
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer { HomeViewModel(trackApplyingApp().repository) }
+        initializer { EditApplicationViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
 
     }
 }
