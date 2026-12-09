@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 import com.task.trackapplying.ui.home.HomeScreen
 import com.task.trackapplying.ui.edit.EditApplicationScreen
 import com.task.trackapplying.ui.detail.DetailScreen
+import com.task.trackapplying.ui.search.SearchScreen
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
@@ -86,12 +87,9 @@ private fun AppNavHost(navController: NavHostController, openDrawer: () -> Unit)
         }
 
         composable(Routes.SEARCH) {
-            PlaceholderScreen(
-                title = "Search and filter",
-                topBar = { BackTopBar(title = "Search", onBackClick = { navController.popBackStack() }) },
-                navigationButtons = listOf(
-                    "Open a result card" to { navController.navigate(Routes.detail(1)) }
-                )
+            SearchScreen(
+                onBackClick = { navController.popBackStack() },
+                onApplicationClick = { id -> navController.navigate(Routes.detail(id)) }
             )
         }
 
