@@ -9,6 +9,7 @@ import com.task.trackapplying.ui.home.HomeViewModel
 import androidx.lifecycle.createSavedStateHandle
 import com.task.trackapplying.ui.edit.EditApplicationViewModel
 import com.task.trackapplying.ui.detail.DetailViewModel
+import com.task.trackapplying.ui.search.SearchViewModel
 
 /** Builds every ViewModel in the app, giving each one the shared repository. */
 object AppViewModelProvider {
@@ -16,6 +17,7 @@ object AppViewModelProvider {
         initializer { HomeViewModel(trackApplyingApp().repository) }
         initializer { EditApplicationViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
         initializer { DetailViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
+        initializer { SearchViewModel(trackApplyingApp().repository) }
 
     }
 }
