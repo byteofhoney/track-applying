@@ -22,6 +22,7 @@ import com.task.trackapplying.ui.components.MenuTopBar
 import kotlinx.coroutines.launch
 import com.task.trackapplying.ui.home.HomeScreen
 import com.task.trackapplying.ui.edit.EditApplicationScreen
+import com.task.trackapplying.ui.detail.DetailScreen
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
@@ -97,17 +98,12 @@ private fun AppNavHost(navController: NavHostController, openDrawer: () -> Unit)
         composable(
             route = Routes.DETAIL,
             arguments = listOf(navArgument(Routes.ARG_APPLICATION_ID) { type = NavType.LongType })
-        ) { entry ->
-            val id = entry.arguments?.getLong(Routes.ARG_APPLICATION_ID) ?: Routes.NO_ID
-            PlaceholderScreen(
-                title = "Application detail (id $id)",
-                topBar = { BackTopBar(title = "Application", onBackClick = { navController.popBackStack() }) },
-                navigationButtons = listOf(
-                    "Edit" to { navController.navigate(Routes.edit(id)) },
-                    "Delete (confirm dialog comes later)" to {
-                        navController.popBackStack(Routes.HOME, inclusive = false)
-                    }
-                )
+        ) {
+            DetailScreen(
+                onBackClick = { navController.popBackStack() },
+                onEditClick = { id -> navController.navigate(Routes.edit(id)) },
+                // After a confirmed delete, go to Home, as in the flow diagram.
+                onDeleted = { navController.popBackStack(Routes.HOME, inclusive = false) }
             )
         }
 
