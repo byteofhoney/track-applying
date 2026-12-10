@@ -14,12 +14,16 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
+import com.task.trackapplying.data.repository.SettingsRepository
 
 /** The choices in the "Remind me" dropdown. */
-object ReminderOptions
-{
+object ReminderOptions {
     val days = listOf(1, 2, 3, 5, 7)
+
     fun label(days: Int) = if (days == 1) "1 day before" else "$days days before"
+
+    /** The dropdown choices, always including [current] even if it is not one of the usual values. */
+    fun optionsFor(current: Int): List<Int> = (days + current).distinct().sorted()
 }
 
 /** Everything the Add/Edit form needs to draw itself. */
@@ -43,6 +47,7 @@ data class EditUiState(
  */
 class EditApplicationViewModel(
     private val repository: TrackerRepository,
+    settingsRepository: SettingsRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -53,7 +58,14 @@ class EditApplicationViewModel(
     private var showErrors = false                // errors only appear after the first Save tap
     private var isSaving = false                  // blocks a double tap from saving twice
 
-    private val _uiState = MutableStateFlow(EditUiState(isEditing = isEditing, isLoading = isEditing))
+    // A new application starts with the default reminder from Settings; an existing one loads its own value.
+    private val _uiState = MutableStateFlow(
+        EditUiState(
+            isEditing = isEditing,
+            isLoading = isEditing,
+            remindDaysBefore = settingsRepository.settings.value.defaultReminderDays
+        )
+    )
     val uiState: StateFlow<EditUiState> = _uiState.asStateFlow()
 
     init {
