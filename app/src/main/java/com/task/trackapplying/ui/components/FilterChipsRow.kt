@@ -9,6 +9,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.task.trackapplying.ui.theme.AppShapes
@@ -36,6 +37,7 @@ fun FilterChipsRow(
                 onClick = { onSelected(index) },
                 label = { Text(label, style = MaterialTheme.typography.labelLarge) },
                 shape = AppShapes.pill,
+                modifier = Modifier.minimumInteractiveComponentSize(), // guarantees a 48 dp tap area
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
