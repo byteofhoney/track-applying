@@ -43,3 +43,6 @@ val StatusGreenOnDark = Color(0xFFA5D6A7)
 
 // Grey text for the "Saved" status chip
 val StatusGreyText = Color(0xFF4B5563)
+
+// Bar colour for the "Saved" status on the Statistics screen.
+val StatusSavedGrey = Color(0xFF8A91A0)

@@ -11,6 +11,7 @@ import com.task.trackapplying.ui.edit.EditApplicationViewModel
 import com.task.trackapplying.ui.detail.DetailViewModel
 import com.task.trackapplying.ui.search.SearchViewModel
 import com.task.trackapplying.ui.cv.CvVersionsViewModel
+import com.task.trackapplying.ui.stats.StatisticsViewModel
 
 /** Builds every ViewModel in the app, giving each one the shared repository. */
 object AppViewModelProvider {
@@ -20,6 +21,7 @@ object AppViewModelProvider {
         initializer { DetailViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
         initializer { SearchViewModel(trackApplyingApp().repository) }
         initializer { CvVersionsViewModel(trackApplyingApp().repository) }
+        initializer { StatisticsViewModel(trackApplyingApp().repository) }
 
     }
 }
