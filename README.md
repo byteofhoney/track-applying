@@ -1,49 +1,95 @@
 # TrackApplying
 
-**Course:** Mobile Application Development, Assignment 1
-**Group name:** A
-**Member:** Abeera Sheikh (B24SE046)
+An Android app that helps university students track internship and job applications:
+deadlines, status and which CV version was sent to which company.
 
-## Description
+**Course:** Mobile Application Development
+**Author:** Abeera Sheikh
 
-TrackApplying is an Android app that helps university students keep track of
-internship and job applications. It stores each application with its status
-and deadline, sends a reminder a chosen number of days before the deadline,
-and keeps a log of which CV version was sent to which company. All data is
-stored on the device, so it works offline.
+## Project status
 
-## Planned Features
+| Assignment | Focus | Status |
+|---|---|---|
+| 1 | Plan, design and prototype | Done |
+| 2 | UI, navigation and reusable components with sample data | Done |
+| 3 | Local database, reminders, saved settings | Planned |
+| 4 | Testing, polish, release APK, demo | Planned |
 
-**Must**
-- Add, view, edit and delete applications (company, role, dates, status, notes)
-- Deadline reminder notification, with the number of days set by the user
-- CV version log: add, edit and delete entries, and link one to an application
+**Important:** in this version all data is sample data kept in memory.
+Data can add, edit and delete items while the app is open but everything resets when the app closes.
+There is no database yet and no notifications yet.
 
-**Should**
-- Search by company or role, and filter by status
-- Default reminder time in Settings
-- Light and dark theme toggle
-- Stats screen with a count per status
+## Screens built
 
-**Could**
-- Sort applications by deadline
-- Attach the real CV file to an application
+| Screen | What it does |
+|---|---|
+| Home | List of applications with deadline badges and status filter chips, plus an add button |
+| Drawer menu | Hamburger menu to Home, Documents (CVs), Statistics and Settings |
+| Add / Edit application | Form with date picker, dropdowns, notes and error messages; the same screen edits an existing application |
+| Application detail | All details of one application, with Edit and Delete (asks for confirmation) |
+| Search and filter | Live search by company or role, status chips and a sort menu |
+| CV versions | Add, edit and delete CV versions; shows how many applications use each |
+| Statistics | Total, count per status and the next upcoming deadline, calculated from the data |
+| Settings | Default reminder days and a light/dark theme switch |
 
-## Tech Stack
+The screen flow is in [docs/screen-flow.md](docs/screen-flow.md).
 
-- Language: Kotlin
-- UI: Jetpack Compose (native Android)
-- Local storage: Room (planned)
-- Tools: Android Studio, Git and GitHub
-- Minimum SDK: API 24 (Android 7.0)
+## Reusable components
 
-## Project Status
+All in `ui/components`.
 
-Assignment 1 (planning and setup): the default Hello World app runs on the
-emulator. Features above are planned and are not built yet.
+| Component | Used on |
+|---|---|
+| AppTopBar (MenuTopBar, BackTopBar) | Every screen |
+| ApplicationCard and DeadlineBadge | Home, Search |
+| FilterChipsRow | Home, Search |
+| AppTextField | Add/Edit, CV dialog |
+| AppDropdownField and DatePickerField | Add/Edit |
+| PrimaryButton, DangerOutlinedButton | Add/Edit, Detail, empty states |
+| AddFab | Home, CV versions |
+| EmptyState | Home, Search, CV versions, Statistics, Detail |
+| ConfirmDialog | Detail, CV versions |
+| StatusChip | Detail |
 
-## Setup Instructions
+Colours, fonts, spacing and shapes come from one theme in `ui/theme` (light and dark).
 
-1. Clone the repo: `git clone https://github.com/byteofhoney/track-applying.git`
-2. Open the folder in Android Studio.
-3. Select an emulator or connected phone and click Run.
+## Tech stack
+
+- Kotlin and Jetpack Compose (native Android), Material 3
+- Navigation Compose with a navigation drawer
+- MVVM: ViewModels with StateFlow and a repository layer
+- Poppins font, Material icons (outlined)
+- Minimum Android 7.0 (API 24)
+- Unit tests with JUnit
+
+## Project structure
+
+```
+app/src/main/java/com/task/trackapplying
+  data/model        data classes and rules (deadline, search, statistics, settings)
+  data/repository   repository interfaces and in-memory versions
+  data/sample       sample data
+  ui/components     shared UI components
+  ui/navigation     routes, drawer and navigation graph
+  ui/home, edit, detail, search, cv, stats, settings   one folder per screen
+  ui/theme          colours, typography, spacing, shapes
+```
+
+The screens only talk to the repository interfaces later swap the in memory versions for a Room database without changing the screens.
+
+## How to run
+
+1. Have Android Studio.
+2. Clone the repo: `git clone https://github.com/byteofhoney/track-applying.git`
+3. Open the folder in Android Studio and wait for Gradle sync to finish.
+4. Create or choose an emulator (Android 7.0 or newer) or connect a phone with USB debugging.
+5. Click Run.
+
+To run the tests: right-click `app/src/test` and choose Run Tests.
+
+## Known limitations
+
+- Data is not saved when the app closes.
+- Reminders and notifications are not built yet. The reminder days value is stored but no notification is sent.
+- CV versions store a name and note only, not the CV file.
+- No login or user accounts as per decision.
