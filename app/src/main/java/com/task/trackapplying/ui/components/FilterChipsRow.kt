@@ -13,7 +13,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.task.trackapplying.ui.theme.AppShapes
 import com.task.trackapplying.ui.theme.Spacing
-
+import androidx.compose.material3.minimumInteractiveComponentSize
 /**
  * A row of single-choice chips. The selected chip turns blush pink.
  * The row scrolls sideways if the chips do not fit on a small screen.
@@ -36,6 +36,7 @@ fun FilterChipsRow(
                 onClick = { onSelected(index) },
                 label = { Text(label, style = MaterialTheme.typography.labelLarge) },
                 shape = AppShapes.pill,
+                modifier = Modifier.minimumInteractiveComponentSize(), // guarantees a 48 dp tap area
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
