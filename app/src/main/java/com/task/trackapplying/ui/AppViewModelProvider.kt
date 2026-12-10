@@ -12,16 +12,21 @@ import com.task.trackapplying.ui.detail.DetailViewModel
 import com.task.trackapplying.ui.search.SearchViewModel
 import com.task.trackapplying.ui.cv.CvVersionsViewModel
 import com.task.trackapplying.ui.stats.StatisticsViewModel
+import com.task.trackapplying.ui.settings.SettingsViewModel
 
 /** Builds every ViewModel in the app, giving each one the shared repository. */
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer { HomeViewModel(trackApplyingApp().repository) }
-        initializer { EditApplicationViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
+        initializer { EditApplicationViewModel(
+                trackApplyingApp().repository,
+                trackApplyingApp().settingsRepository,
+                createSavedStateHandle())}
         initializer { DetailViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
         initializer { SearchViewModel(trackApplyingApp().repository) }
         initializer { CvVersionsViewModel(trackApplyingApp().repository) }
         initializer { StatisticsViewModel(trackApplyingApp().repository) }
+        initializer { SettingsViewModel(trackApplyingApp().settingsRepository) }
 
     }
 }

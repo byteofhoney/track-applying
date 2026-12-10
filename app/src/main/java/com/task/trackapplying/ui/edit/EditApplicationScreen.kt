@@ -149,7 +149,7 @@ fun EditApplicationContent(state: EditUiState, actions: EditActions) {
             )
             AppDropdownField(
                 label = "Remind me",
-                options = ReminderOptions.days,
+                options = ReminderOptions.optionsFor(state.remindDaysBefore),
                 selected = state.remindDaysBefore,
                 optionLabel = ReminderOptions::label,
                 onSelected = actions.onReminderChange
