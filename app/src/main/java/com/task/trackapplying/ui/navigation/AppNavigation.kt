@@ -25,6 +25,7 @@ import com.task.trackapplying.ui.edit.EditApplicationScreen
 import com.task.trackapplying.ui.detail.DetailScreen
 import com.task.trackapplying.ui.search.SearchScreen
 import com.task.trackapplying.ui.cv.CvVersionsScreen
+import com.task.trackapplying.ui.stats.StatisticsScreen
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
@@ -131,10 +132,7 @@ private fun AppNavHost(navController: NavHostController, openDrawer: () -> Unit)
         }
 
         composable(Routes.STATISTICS) {
-            PlaceholderScreen(
-                title = "Statistics",
-                topBar = { MenuTopBar(title = "Statistics", onMenuClick = openDrawer) }
-            )
+            StatisticsScreen(onMenuClick = openDrawer)
         }
 
         composable(Routes.SETTINGS) {
