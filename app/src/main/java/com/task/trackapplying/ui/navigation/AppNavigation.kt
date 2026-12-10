@@ -24,6 +24,7 @@ import com.task.trackapplying.ui.home.HomeScreen
 import com.task.trackapplying.ui.edit.EditApplicationScreen
 import com.task.trackapplying.ui.detail.DetailScreen
 import com.task.trackapplying.ui.search.SearchScreen
+import com.task.trackapplying.ui.cv.CvVersionsScreen
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
@@ -126,10 +127,7 @@ private fun AppNavHost(navController: NavHostController, openDrawer: () -> Unit)
         }
 
         composable(Routes.CV_VERSIONS) {
-            PlaceholderScreen(
-                title = "CV versions",
-                topBar = { MenuTopBar(title = "My CV versions", onMenuClick = openDrawer) }
-            )
+            CvVersionsScreen(onMenuClick = openDrawer)
         }
 
         composable(Routes.STATISTICS) {
