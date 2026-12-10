@@ -17,7 +17,10 @@ import com.task.trackapplying.ui.stats.StatisticsViewModel
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer { HomeViewModel(trackApplyingApp().repository) }
-        initializer { EditApplicationViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
+        initializer { EditApplicationViewModel(
+                trackApplyingApp().repository,
+                trackApplyingApp().settingsRepository,
+                createSavedStateHandle())}
         initializer { DetailViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
         initializer { SearchViewModel(trackApplyingApp().repository) }
         initializer { CvVersionsViewModel(trackApplyingApp().repository) }
