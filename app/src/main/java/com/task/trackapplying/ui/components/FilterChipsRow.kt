@@ -9,11 +9,12 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.task.trackapplying.ui.theme.AppShapes
 import com.task.trackapplying.ui.theme.Spacing
-import androidx.compose.material3.minimumInteractiveComponentSize
+
 /**
  * A row of single-choice chips. The selected chip turns blush pink.
  * The row scrolls sideways if the chips do not fit on a small screen.

@@ -1,10 +1,6 @@
 package com.task.trackapplying.ui.navigation
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.DrawerValue
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.rememberDrawerState
 import androidx.compose.runtime.Composable
@@ -17,15 +13,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.task.trackapplying.ui.components.BackTopBar
 import com.task.trackapplying.ui.components.MenuTopBar
-import kotlinx.coroutines.launch
-import com.task.trackapplying.ui.home.HomeScreen
-import com.task.trackapplying.ui.edit.EditApplicationScreen
-import com.task.trackapplying.ui.detail.DetailScreen
-import com.task.trackapplying.ui.search.SearchScreen
 import com.task.trackapplying.ui.cv.CvVersionsScreen
+import com.task.trackapplying.ui.detail.DetailScreen
+import com.task.trackapplying.ui.edit.EditApplicationScreen
+import com.task.trackapplying.ui.home.HomeScreen
+import com.task.trackapplying.ui.search.SearchScreen
 import com.task.trackapplying.ui.stats.StatisticsScreen
+import kotlinx.coroutines.launch
 
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable

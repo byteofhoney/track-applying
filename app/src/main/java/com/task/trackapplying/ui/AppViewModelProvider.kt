@@ -1,16 +1,16 @@
 package com.task.trackapplying.ui
 
 import androidx.lifecycle.ViewModelProvider.AndroidViewModelFactory.Companion.APPLICATION_KEY
+import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewmodel.CreationExtras
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.task.trackapplying.TrackApplyingApp
-import com.task.trackapplying.ui.home.HomeViewModel
-import androidx.lifecycle.createSavedStateHandle
-import com.task.trackapplying.ui.edit.EditApplicationViewModel
-import com.task.trackapplying.ui.detail.DetailViewModel
-import com.task.trackapplying.ui.search.SearchViewModel
 import com.task.trackapplying.ui.cv.CvVersionsViewModel
+import com.task.trackapplying.ui.detail.DetailViewModel
+import com.task.trackapplying.ui.edit.EditApplicationViewModel
+import com.task.trackapplying.ui.home.HomeViewModel
+import com.task.trackapplying.ui.search.SearchViewModel
 import com.task.trackapplying.ui.stats.StatisticsViewModel
 
 /** Builds every ViewModel in the app, giving each one the shared repository. */
