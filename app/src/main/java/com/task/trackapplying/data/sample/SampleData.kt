@@ -6,8 +6,9 @@ import com.task.trackapplying.data.model.JobApplication
 import java.time.LocalDate
 
 /**
- * Realistic dummy data
- * All dates are offsets from "today"
+ * Realistic dummy data used ONLY by previews and unit tests.
+ * The running app never loads it: real data comes from the Room database.
+ * All dates are offsets from "today", so deadlines always look current.
  */
 object SampleData {
 
