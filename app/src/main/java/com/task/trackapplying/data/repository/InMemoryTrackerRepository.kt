@@ -14,7 +14,7 @@ import java.util.concurrent.atomic.AtomicLong
 
 /**
  * Keeps all data in memory, starting from the sample data.
- * Changes show up on screen straight away but are lost when the app closes.
+ * this is used in unit tests only: the app itself uses [RoomTrackerRepository].
  */
 class InMemoryTrackerRepository(
     initialApplications: List<JobApplication> = SampleData.applications(),
