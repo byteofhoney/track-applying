@@ -15,6 +15,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import com.task.trackapplying.data.repository.SettingsRepository
+import com.task.trackapplying.data.model.clampReminderDays
 
 /** The choices in the "Remind me" dropdown. */
 object ReminderOptions {
@@ -99,7 +100,7 @@ class EditApplicationViewModel(
     private fun change(block: (EditUiState) -> EditUiState) {
         _uiState.update { old ->
             val new = block(old)
-            if (showErrors) new.copy(errors = validateApplicationForm(new.company, new.role, new.deadline)) else new
+            if (showErrors) new.copy(errors = validateApplicationForm(new.company, new.role, new.deadline, new.notes)) else new
         }
     }
 
@@ -109,12 +110,12 @@ class EditApplicationViewModel(
     fun onStatusChange(value: ApplicationStatus) = change { it.copy(status = value) }
     fun onCvChange(cvId: Long?) = change { it.copy(cvVersionId = cvId) }
     fun onReminderChange(days: Int) = change { it.copy(remindDaysBefore = days) }
-    fun onNotesChange(value: String) = change { it.copy(notes = value) }
+    fun onNotesChange(value: String) = change { it.copy(notes = value.take(MAX_NOTES_LENGTH)) }
 
     /** Validates, then saves. [onSaved] runs only after a successful save. */
     fun save(onSaved: () -> Unit) {
         val state = _uiState.value
-        val errors = validateApplicationForm(state.company, state.role, state.deadline)
+        val errors = validateApplicationForm(state.company, state.role, state.deadline, state.notes)
         val deadline = state.deadline
         if (errors.hasErrors || deadline == null) {
             showErrors = true
@@ -133,7 +134,7 @@ class EditApplicationViewModel(
                     dateApplied = original?.dateApplied ?: LocalDate.now(), // new ones count from today
                     status = state.status,
                     cvVersionId = state.cvVersionId,
-                    remindDaysBefore = state.remindDaysBefore,
+                    remindDaysBefore = clampReminderDays(state.remindDaysBefore),
                     notes = state.notes.trim()
                 )
             )

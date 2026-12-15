@@ -159,6 +159,8 @@ fun EditApplicationContent(state: EditUiState, actions: EditActions) {
                 value = state.notes,
                 onValueChange = actions.onNotesChange,
                 placeholder = "Anything worth remembering",
+                errorMessage = state.errors.notes,
+                helperText = "${state.notes.length}/$MAX_NOTES_LENGTH",
                 singleLine = false,
                 minLines = 3
             )
