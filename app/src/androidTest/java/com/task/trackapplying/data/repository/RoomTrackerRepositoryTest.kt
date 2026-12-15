@@ -124,4 +124,12 @@ class RoomTrackerRepositoryTest {
         val id = repo.saveApplication(application(cvId = 999)) // no CV with id 999 exists
         assertNull(repo.getApplication(id)?.cvVersionId)
     }
-}
+
+
+    @Test
+    fun reminderDays_areKeptInsideTheAllowedRange() = runBlocking {
+        val tooHigh = repo.saveApplication(application().copy(remindDaysBefore = 99))
+        val tooLow = repo.saveApplication(application("Other").copy(remindDaysBefore = -4))
+        assertEquals(14, repo.getApplication(tooHigh)?.remindDaysBefore)
+        assertEquals(1, repo.getApplication(tooLow)?.remindDaysBefore)
+    }}
