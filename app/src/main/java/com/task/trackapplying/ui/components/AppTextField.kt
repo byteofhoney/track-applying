@@ -17,6 +17,7 @@ import com.task.trackapplying.ui.theme.Spacing
  * A labelled text input, matching the design (small grey label above a rounded box).
  * Pass [errorMessage] to show the error state: a red outline plus the message underneath.
  * For a tall notes box use singleLine = false and minLines = 3.
+ * Pass [helperText] for a hint such as a character counter; an error message replaces it.
  */
 @Composable
 fun AppTextField(
@@ -26,6 +27,7 @@ fun AppTextField(
     modifier: Modifier = Modifier,
     placeholder: String? = null,
     errorMessage: String? = null,
+    helperText: String? = null,
     singleLine: Boolean = true,
     minLines: Int = 1,
     readOnly: Boolean = false,
@@ -49,7 +51,7 @@ fun AppTextField(
             isError = errorMessage != null,
             placeholder = placeholder?.let { { Text(it) } },
             trailingIcon = trailingIcon,
-            supportingText = errorMessage?.let { { Text(it) } },
+            supportingText = (errorMessage ?: helperText)?.let { { Text(it) } },
             shape = AppShapes.field,
             textStyle = MaterialTheme.typography.bodyMedium,
             keyboardOptions = keyboardOptions
