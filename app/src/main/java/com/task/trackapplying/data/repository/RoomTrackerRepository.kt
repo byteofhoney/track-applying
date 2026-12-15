@@ -10,6 +10,7 @@ import com.task.trackapplying.data.model.JobApplication
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
+import com.task.trackapplying.data.model.clampReminderDays
 
 /**
  * The real repository: everything is stored in the Room (SQLite) database on the phone,
@@ -41,7 +42,10 @@ class RoomTrackerRepository(
     override suspend fun saveApplication(application: JobApplication): Long {
         // Safety net: never link to a CV that no longer exists, because that would break the foreign key.
         val validCvId = application.cvVersionId?.takeIf { cvVersionDao.getById(it) != null }
-        val entity = application.copy(cvVersionId = validCvId).toEntity()
+        val entity = application.copy(
+            cvVersionId = validCvId,
+            remindDaysBefore = clampReminderDays(application.remindDaysBefore) // keep it between 1 and 14
+        ).toEntity()
         val rowId = applicationDao.upsert(entity)
         // For a NEW row the database returns its id. For an UPDATE it returns -1 so can use the id already have.
         return if (entity.id != 0L) entity.id else rowId
