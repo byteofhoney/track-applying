@@ -6,10 +6,13 @@ import com.task.trackapplying.data.repository.InMemorySettingsRepository
 import com.task.trackapplying.data.repository.RoomTrackerRepository
 import com.task.trackapplying.data.repository.SettingsRepository
 import com.task.trackapplying.data.repository.TrackerRepository
-
+import com.task.trackapplying.notifications.NotificationHelper
 /** Created once when the app starts. Holds the database and the shared repositories. */
 class TrackApplyingApp : Application() {
-
+    override fun onCreate() {
+        super.onCreate()
+        NotificationHelper.createChannel(this) // the channel must exist before any notification is shown
+    }
     // "by lazy" builds each one the first time it is needed.
     private val database by lazy { AppDatabase.getInstance(this) }
 
