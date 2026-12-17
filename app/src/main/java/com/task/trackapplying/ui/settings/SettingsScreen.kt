@@ -49,6 +49,7 @@ import com.task.trackapplying.ui.components.MenuTopBar
 import com.task.trackapplying.ui.theme.AppShapes
 import com.task.trackapplying.ui.theme.Spacing
 import com.task.trackapplying.ui.theme.TrackApplyingTheme
+import androidx.compose.foundation.layout.height
 
 /** Settings screen: connects to the ViewModel and passes its state to [SettingsContent]. */
 @Composable
@@ -66,7 +67,8 @@ fun SettingsScreen(
         onMenuClick = onMenuClick,
         onDecrease = viewModel::decreaseReminderDays,
         onIncrease = viewModel::increaseReminderDays,
-        onDarkThemeChange = viewModel::setDarkTheme
+        onDarkThemeChange = viewModel::setDarkTheme,
+        extraContent = { DebugNotificationTools() }
     )
 }
 
@@ -78,7 +80,8 @@ fun SettingsContent(
     onMenuClick: () -> Unit,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
-    onDarkThemeChange: (Boolean) -> Unit
+    onDarkThemeChange: (Boolean) -> Unit,
+    extraContent: @Composable () -> Unit = {}
 ) {
     Scaffold(
         topBar = { MenuTopBar(title = "Settings", onMenuClick = onMenuClick) },
@@ -137,6 +140,8 @@ fun SettingsContent(
                     }
                 }
             }
+            Spacer(Modifier.height(Spacing.md))
+            extraContent()
         }
     }
 }
