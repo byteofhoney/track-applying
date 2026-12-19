@@ -32,18 +32,23 @@ object NotificationHelper {
      * turned off or the permission was denied.
      */
     @SuppressLint("MissingPermission") // areNotificationsEnabled() below is the permission check
-    fun show(context: Context, notificationId: Int, title: String, body: String): Boolean {
+    fun show(context: Context, notificationId: Int, title: String, body: String, applicationId: Long? = null): Boolean {
         val manager = NotificationManagerCompat.from(context)
         if (!manager.areNotificationsEnabled()) return false
 
-        val notification = NotificationCompat.Builder(context, CHANNEL_ID)
+        val builder = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body)) // long text wraps instead of being cut
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)
-            .build()
+
+        // Tapping the notification opens that application's Detail screen.
+        if (applicationId != null) {
+            builder.setContentIntent(NotificationIntents.openApplication(context, applicationId))
+        }
+        val notification = builder.build()
 
         return try {
             manager.notify(notificationId, notification)

@@ -25,7 +25,8 @@ class ReminderWorker(context: Context, params: WorkerParameters) : CoroutineWork
             context = applicationContext,
             notificationId = notificationIdFor(application.id),
             title = REMINDER_TITLE,
-            body = reminderBody(application, LocalDate.now())
+            body = reminderBody(application, LocalDate.now()),
+            applicationId = application.id
         )
         return Result.success()
     }
