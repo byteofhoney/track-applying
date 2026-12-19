@@ -1,95 +1,91 @@
 # TrackApplying
 
 An Android app that helps university students track internship and job applications:
-deadlines, status and which CV version was sent to which company.
-
-**Course:** Mobile Application Development
-**Author:** Abeera Sheikh
+deadlines, status, reminders and which CV version was sent to which company.
 
 ## Project status
 
 | Assignment | Focus | Status |
 |---|---|---|
 | 1 | Plan, design and prototype | Done |
-| 2 | UI, navigation and reusable components with sample data | Done |
-| 3 | Local database, reminders, saved settings | Planned |
+| 2 | UI, navigation and reusable components | Done |
+| 3 | Local database, full CRUD, validation, reminders | Done |
 | 4 | Testing, polish, release APK, demo | Planned |
 
-**Important:** in this version all data is sample data kept in memory.
-Data can add, edit and delete items while the app is open but everything resets when the app closes.
-There is no database yet and no notifications yet.
+## Features
 
-## Screens built
-
-| Screen | What it does |
+| Feature | How it works |
 |---|---|
-| Home | List of applications with deadline badges and status filter chips, plus an add button |
-| Drawer menu | Hamburger menu to Home, Documents (CVs), Statistics and Settings |
-| Add / Edit application | Form with date picker, dropdowns, notes and error messages; the same screen edits an existing application |
-| Application detail | All details of one application, with Edit and Delete (asks for confirmation) |
-| Search and filter | Live search by company or role, status chips and a sort menu |
-| CV versions | Add, edit and delete CV versions; shows how many applications use each |
+| Applications | Add, view, edit and delete applications (company, role, deadline, status, CV, reminder, notes), saved on the phone |
+| Validation | Required fields, length limits, deadline range and clear error messages; a delete asks for confirmation |
+| Search, filter and sort | Live search by company or role, status chips, and a sort menu |
+| CV versions | Add, edit and delete CV versions, link one to each application, see how many applications use it |
+| Deadline reminders | A notification arrives around 9 AM, the chosen number of days before the deadline. Tapping it opens that application |
+| Notification permission | Asked after the first save on Android 13 and newer. If denied, the app keeps working and shows a "Reminders are off" banner with a Turn on button |
 | Statistics | Total, count per status and the next upcoming deadline, calculated from the data |
 | Settings | Default reminder days and a light/dark theme switch |
+| Persistence | Data is stored in a local Room (SQLite) database and survives closing and reopening the app |
 
+## Known limitations
+
+- The default reminder days and the theme choice reset when the app closes.
+- Date applied is set to today automatically and is not entered in the form.
+- Reminders arrive around 9 AM, not at an exact minute, because Android may delay background work. If notifications are off when a reminder is due that reminder is not replayed later.
+- A CV version stores a name and note only not the CV file.
+- No login or user accounts, by design.
+
+## Screens
+
+Home, Drawer menu, Add / Edit application, Application detail, Search and filter, CV versions, Statistics, Settings.
 The screen flow is in [docs/screen-flow.md](docs/screen-flow.md).
 
-## Reusable components
+## Database
 
-All in `ui/components`.
-
-| Component | Used on |
-|---|---|
-| AppTopBar (MenuTopBar, BackTopBar) | Every screen |
-| ApplicationCard and DeadlineBadge | Home, Search |
-| FilterChipsRow | Home, Search |
-| AppTextField | Add/Edit, CV dialog |
-| AppDropdownField and DatePickerField | Add/Edit |
-| PrimaryButton, DangerOutlinedButton | Add/Edit, Detail, empty states |
-| AddFab | Home, CV versions |
-| EmptyState | Home, Search, CV versions, Statistics, Detail |
-| ConfirmDialog | Detail, CV versions |
-| StatusChip | Detail |
-
-Colours, fonts, spacing and shapes come from one theme in `ui/theme` (light and dark).
+Two Room tables, `applications` and `cv_versions`, linked by a foreign key.
+See [docs/schema.md](docs/schema.md) for the diagram and
+[docs/requirements-status.md](docs/requirements-status.md) for the status of every requirement.
 
 ## Tech stack
 
 - Kotlin and Jetpack Compose (native Android), Material 3
+- Room database (SQLite) with KSP
+- WorkManager for scheduled reminders and the notification system
 - Navigation Compose with a navigation drawer
-- MVVM: ViewModels with StateFlow and a repository layer
-- Poppins font, Material icons (outlined)
+- MVVM: ViewModels with StateFlow and a repository layer behind an interface
+- Poppins font, outlined Material icons
 - Minimum Android 7.0 (API 24)
-- Unit tests with JUnit
+- JUnit unit tests and instrumented database tests
 
 ## Project structure
 
 ```
 app/src/main/java/com/task/trackapplying
   data/model        data classes and rules (deadline, search, statistics, settings)
-  data/repository   repository interfaces and in-memory versions
-  data/sample       sample data
+  data/local        Room tables, DAOs, converters, database
+  data/repository   repository interfaces, the Room repository and the in-memory versions
+  data/sample       sample data used by previews and tests only
+  notifications     reminder timing rules, worker, scheduler, permission helpers
   ui/components     shared UI components
   ui/navigation     routes, drawer and navigation graph
   ui/home, edit, detail, search, cv, stats, settings   one folder per screen
   ui/theme          colours, typography, spacing, shapes
 ```
 
-The screens only talk to the repository interfaces later swap the in memory versions for a Room database without changing the screens.
+Screens only talk to repository interfaces. 
 
-## How to run
+## Setup
 
-1. Have Android Studio.
+1. Open Android Studio.
 2. Clone the repo: `git clone https://github.com/byteofhoney/track-applying.git`
 3. Open the folder in Android Studio and wait for Gradle sync to finish.
 4. Create or choose an emulator (Android 7.0 or newer) or connect a phone with USB debugging.
-5. Click Run.
+   Use Android 13 or newer to see the notification permission dialog.
+5. Click Run. The app starts empty.
 
-To run the tests: right-click `app/src/test` and choose Run Tests.
+**To see a reminder quickly:** add an application due in 3 days with "3 days before" and allow notifications.
+The reminder day is today, so a notification arrives after about a minute even if you close the app.
 
-## Known limitations
+## Tests
 
-- Data is not saved when the app closes.
-- Reminders and notifications are not built yet. The reminder days value is stored but no notification is sent.
-- CV versions store a name and note only, not the CV file.
-- No login or user accounts as per decision.
+- Unit tests (run on your computer): right-click `app/src/test` and choose Run Tests.
+- Database and notification tests (need an emulator or phone): right-click `app/src/androidTest` and choose Run Tests.
