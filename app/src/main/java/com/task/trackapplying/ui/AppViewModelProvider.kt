@@ -18,11 +18,21 @@ import com.task.trackapplying.ui.settings.SettingsViewModel
 object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer { HomeViewModel(trackApplyingApp().repository) }
-        initializer { EditApplicationViewModel(
+        initializer {
+            EditApplicationViewModel(
                 trackApplyingApp().repository,
                 trackApplyingApp().settingsRepository,
-                createSavedStateHandle())}
-        initializer { DetailViewModel(trackApplyingApp().repository, createSavedStateHandle()) }
+                trackApplyingApp().reminderScheduler,
+                createSavedStateHandle()
+            )
+        }
+        initializer {
+            DetailViewModel(
+                trackApplyingApp().repository,
+                trackApplyingApp().reminderScheduler,
+                createSavedStateHandle()
+            )
+        }
         initializer { SearchViewModel(trackApplyingApp().repository) }
         initializer { CvVersionsViewModel(trackApplyingApp().repository) }
         initializer { StatisticsViewModel(trackApplyingApp().repository) }

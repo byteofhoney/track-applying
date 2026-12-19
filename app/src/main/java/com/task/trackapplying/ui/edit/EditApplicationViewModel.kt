@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import com.task.trackapplying.data.repository.SettingsRepository
 import com.task.trackapplying.data.model.clampReminderDays
-
+import com.task.trackapplying.notifications.ReminderScheduling
 /** The choices in the "Remind me" dropdown. */
 object ReminderOptions {
     val days = listOf(1, 2, 3, 5, 7)
@@ -49,6 +49,7 @@ data class EditUiState(
 class EditApplicationViewModel(
     private val repository: TrackerRepository,
     settingsRepository: SettingsRepository,
+    private val reminderScheduler: ReminderScheduling,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -125,19 +126,20 @@ class EditApplicationViewModel(
         if (isSaving) return
         isSaving = true
         viewModelScope.launch {
-            repository.saveApplication(
-                JobApplication(
-                    id = original?.id ?: 0,                                // 0 means new
-                    company = state.company.trim(),
-                    role = state.role.trim(),
-                    deadline = deadline,
-                    dateApplied = original?.dateApplied ?: LocalDate.now(), // new ones count from today
-                    status = state.status,
-                    cvVersionId = state.cvVersionId,
-                    remindDaysBefore = clampReminderDays(state.remindDaysBefore),
-                    notes = state.notes.trim()
-                )
+            val toSave = JobApplication(
+                id = original?.id ?: 0,                                // 0 means new
+                company = state.company.trim(),
+                role = state.role.trim(),
+                deadline = deadline,
+                dateApplied = original?.dateApplied ?: LocalDate.now(), // new ones count from today
+                status = state.status,
+                cvVersionId = state.cvVersionId,
+                remindDaysBefore = clampReminderDays(state.remindDaysBefore),
+                notes = state.notes.trim()
             )
+            val savedId = repository.saveApplication(toSave)
+            // Set, replace or remove the reminder. A new application only has its real id after saving.
+            reminderScheduler.schedule(toSave.copy(id = savedId))
             onSaved()
         }
     }

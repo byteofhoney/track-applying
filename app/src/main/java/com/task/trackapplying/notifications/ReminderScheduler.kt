@@ -10,26 +10,21 @@ import java.time.Duration
 import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 
-/** Queues and cancels deadline reminders. There is at most one pending reminder per application. */
-class ReminderScheduler(context: Context) {
+/** Queues and cancels deadline reminders with WorkManager. There is at most one pending reminder per application. */
+class ReminderScheduler(context: Context) : ReminderScheduling {
 
     private val workManager = WorkManager.getInstance(context.applicationContext)
 
-    /** Sets, replaces or removes the reminder for [application], following [reminderDelay]. */
-    fun schedule(application: JobApplication, now: LocalDateTime = LocalDateTime.now()) {
-        val delay = reminderDelay(application, now)
+    override fun schedule(application: JobApplication) {
+        val delay = reminderDelay(application, LocalDateTime.now())
         if (delay == null) {
-            cancel(application.id) // finished, or the reminder day has passed: make sure no old one is left
+            cancel(application.id) // finished or the reminder day has passed: make sure no old one is left
         } else {
             enqueue(application.id, delay)
         }
     }
 
-    /** Fires a reminder for [applicationId] after [delay]. Used by the temporary test button. */
-    fun scheduleAfter(applicationId: Long, delay: Duration) = enqueue(applicationId, delay)
-
-    /** Removes the pending reminder for [applicationId], if there is one. */
-    fun cancel(applicationId: Long) {
+    override fun cancel(applicationId: Long) {
         workManager.cancelUniqueWork(workName(applicationId))
     }
 

@@ -68,7 +68,7 @@ fun SettingsScreen(
         onDecrease = viewModel::decreaseReminderDays,
         onIncrease = viewModel::increaseReminderDays,
         onDarkThemeChange = viewModel::setDarkTheme,
-        extraContent = { DebugNotificationTools() }
+        extraContent = { NotificationStatusCard() }
     )
 }
 

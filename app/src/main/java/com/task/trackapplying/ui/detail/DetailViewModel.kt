@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-
+import com.task.trackapplying.notifications.ReminderScheduling
 /** Everything the Detail screen needs to draw itself. */
 data class DetailUiState(
     val application: JobApplication? = null, // null after loading means "not found"
@@ -24,6 +24,7 @@ data class DetailUiState(
 /** State and logic for the Detail screen..application id comes from the navigation route. */
 class DetailViewModel(
     private val repository: TrackerRepository,
+    private val reminderScheduler: ReminderScheduling,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
@@ -55,6 +56,7 @@ class DetailViewModel(
         isDeleting.value = true
         viewModelScope.launch {
             repository.deleteApplication(application.id)
+            reminderScheduler.cancel(application.id) // no reminder for something that no longer exists
             onDeleted()
         }
     }

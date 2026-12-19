@@ -31,7 +31,10 @@ import com.task.trackapplying.ui.components.FilterChipsRow
 import com.task.trackapplying.ui.components.MenuTopBar
 import com.task.trackapplying.ui.theme.Spacing
 import com.task.trackapplying.ui.theme.TrackApplyingTheme
-
+import com.task.trackapplying.notifications.shouldShowNotificationsBanner
+import com.task.trackapplying.ui.components.NotificationsOffBanner
+import com.task.trackapplying.ui.components.rememberEnableNotificationsAction
+import com.task.trackapplying.ui.components.rememberNotificationsEnabled
 /** Home screen: connects to the ViewModel and passes its state to [HomeContent]. */
 @Composable
 fun HomeScreen(
@@ -42,13 +45,18 @@ fun HomeScreen(
     viewModel: HomeViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val notificationsEnabled by rememberNotificationsEnabled()
+    val enableNotifications = rememberEnableNotificationsAction()
+
     HomeContent(
         state = state,
         onFilterSelected = viewModel::onFilterSelected,
         onMenuClick = onMenuClick,
         onSearchClick = onSearchClick,
         onAddClick = onAddClick,
-        onApplicationClick = onApplicationClick
+        onApplicationClick = onApplicationClick,
+        showNotificationsBanner = shouldShowNotificationsBanner(notificationsEnabled, state.totalCount),
+        onEnableNotifications = enableNotifications
     )
 }
 
@@ -60,7 +68,9 @@ fun HomeContent(
     onMenuClick: () -> Unit,
     onSearchClick: () -> Unit,
     onAddClick: () -> Unit,
-    onApplicationClick: (Long) -> Unit
+    onApplicationClick: (Long) -> Unit,
+    showNotificationsBanner: Boolean = false,
+    onEnableNotifications: () -> Unit = {}
 ) {
     Scaffold(
         topBar = {
@@ -81,6 +91,12 @@ fun HomeContent(
                 onSelected = { index -> onFilterSelected(StatusFilter.entries[index]) },
                 modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.sm)
             )
+            if (showNotificationsBanner) {
+                NotificationsOffBanner(
+                    onTurnOn = onEnableNotifications,
+                    modifier = Modifier.padding(horizontal = Spacing.md, vertical = Spacing.xs)
+                )
+            }
 
             when {
                 // Brief moment before the first data arrives: show nothing
