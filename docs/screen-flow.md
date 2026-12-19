@@ -1,7 +1,7 @@
 # Screen flow
 
 Start screen: **Home**. Main navigation: drawer menu (hamburger icon), plus a back arrow on inner screens.
-Dashed boxes are pop up dialogs, not separate screens. The dashed arrow is planned not done yet.
+Dashed boxes are pop up dialogs, not separate screens. Tapping a deadline reminder notification opens that application's Detail screen.
 
 ```mermaid
 flowchart LR
@@ -57,7 +57,7 @@ flowchart LR
     STATS -->|"tap back"| HOME
     SETTINGS -->|"tap back"| HOME
 
-    NOTIF -.->|"tap notification (Assignment 3)"| DETAIL
+    NOTIF -.->|"tap notification "| DETAIL
 
     classDef startScreen fill:#F4C6CF,stroke:#1F2A44,color:#1F2A44,font-weight:bold
     classDef screen fill:#1F2A44,stroke:#1F2A44,color:#FFFFFF
