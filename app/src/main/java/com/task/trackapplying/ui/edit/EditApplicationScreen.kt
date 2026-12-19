@@ -34,6 +34,12 @@ import com.task.trackapplying.ui.components.PrimaryButton
 import com.task.trackapplying.ui.theme.Spacing
 import com.task.trackapplying.ui.theme.TrackApplyingTheme
 import java.time.LocalDate
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import com.task.trackapplying.notifications.NotificationPermission
+import com.task.trackapplying.notifications.shouldAskForPermission
 
 /** Everything the user can do on this screen. All default to "do nothing" so previews stay short. */
 class EditActions(
@@ -56,6 +62,13 @@ fun EditApplicationScreen(
     viewModel: EditApplicationViewModel = viewModel(factory = AppViewModelProvider.Factory)
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+
+    // Whatever the user answers, the form closes. A denied permission never blocks saving.
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        onSaved()
+    }
+
     EditApplicationContent(
         state = state,
         actions = EditActions(
@@ -67,7 +80,22 @@ fun EditApplicationScreen(
             onCvChange = viewModel::onCvChange,
             onReminderChange = viewModel::onReminderChange,
             onNotesChange = viewModel::onNotesChange,
-            onSave = { viewModel.save(onSaved) }
+            onSave = {
+                viewModel.save {
+                    // Runs only after a successful save: ask for permission once, if it is needed.
+                    val ask = shouldAskForPermission(
+                        sdkInt = Build.VERSION.SDK_INT,
+                        notificationsEnabled = NotificationPermission.areEnabled(context),
+                        askedThisSession = NotificationPermission.askedThisSession
+                    )
+                    if (ask) {
+                        NotificationPermission.askedThisSession = true
+                        permissionLauncher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        onSaved()
+                    }
+                }
+            }
         )
     )
 }
