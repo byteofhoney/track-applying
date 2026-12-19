@@ -13,6 +13,9 @@
         </DropdownSelection>
         <DialogSelection />
       </SelectionState>
+      <SelectionState runConfigName="Tests in 'com.task.trackapplying.data'">
+        <option name="selectionMode" value="DROPDOWN" />
+      </SelectionState>
       <SelectionState runConfigName="NotificationIntentsTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
