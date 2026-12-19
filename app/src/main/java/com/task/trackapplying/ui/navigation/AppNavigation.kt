@@ -27,9 +27,13 @@ import com.task.trackapplying.ui.search.SearchScreen
 import com.task.trackapplying.ui.cv.CvVersionsScreen
 import com.task.trackapplying.ui.stats.StatisticsScreen
 import com.task.trackapplying.ui.settings.SettingsScreen
+import androidx.compose.runtime.LaunchedEffect
 /** The root of the app UI: the drawer wrapped around the navigation graph. */
 @Composable
-fun AppRoot() {
+fun AppRoot(
+    openApplicationId: Long? = null,
+    onOpenApplicationHandled: () -> Unit = {}
+) {
     val navController = rememberNavController()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
@@ -37,6 +41,16 @@ fun AppRoot() {
     // The screen currently showing, so the drawer can highlight its item.
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+
+
+    // A tapped reminder notification asks to open that application's Detail screen
+    LaunchedEffect(openApplicationId) {
+        if (openApplicationId != null) {
+            drawerState.close()
+            navController.navigate(Routes.detail(openApplicationId))
+            onOpenApplicationHandled() // clear it so a rotation does not open it again
+        }
+    }
 
     ModalNavigationDrawer(
         drawerState = drawerState,
